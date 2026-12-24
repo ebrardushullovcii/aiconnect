@@ -32,6 +32,8 @@ export interface ModuleMessages extends LauncherMessages, ApprovalMessages {
   thinking: string;
   toolRunning: string;
   toolDone: string;
+  // The line that holds the finished calls of an ended answer, two or more. `{count}` stands for their number.
+  toolsDone: string;
   toolFailed: string;
   toolStopped: string;
   connect: string;
@@ -96,6 +98,7 @@ const enModules: ModuleMessages = {
   thinking: 'Thinking',
   toolRunning: 'running',
   toolDone: 'done',
+  toolsDone: '{count} steps done',
   toolFailed: 'Failed',
   toolStopped: 'Outcome unknown',
   connect: 'Connect your AI',
@@ -151,6 +154,7 @@ const frModules: ModuleMessages = {
   thinking: 'Réflexion en cours',
   toolRunning: 'en cours',
   toolDone: 'terminé',
+  toolsDone: '{count} étapes terminées',
   toolFailed: 'Échec',
   toolStopped: 'Résultat inconnu',
   connect: 'Connecter votre IA',
@@ -207,6 +211,7 @@ const heModules: ModuleMessages = {
   thinking: 'חושב',
   toolRunning: 'פועל',
   toolDone: 'הסתיים',
+  toolsDone: '{count} שלבים הושלמו',
   toolFailed: 'נכשל',
   toolStopped: 'התוצאה לא ידועה',
   connect: 'חיבור הבינה המלאכותית',
@@ -262,6 +267,7 @@ const arModules: ModuleMessages = {
   thinking: 'يفكر',
   toolRunning: 'قيد التشغيل',
   toolDone: 'تم',
+  toolsDone: 'الخطوات المنجزة: {count}',
   toolFailed: 'فشل',
   toolStopped: 'النتيجة غير معروفة',
   connect: 'اربط الذكاء الاصطناعي الخاص بك',
@@ -317,6 +323,7 @@ const zhModules: ModuleMessages = {
   thinking: '思考中',
   toolRunning: '运行中',
   toolDone: '完成',
+  toolsDone: '已完成 {count} 个步骤',
   toolFailed: '失败',
   toolStopped: '结果未知',
   connect: '连接你的 AI',

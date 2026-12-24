@@ -178,6 +178,34 @@ test('a call whose outcome is unknown shows as stopped, and only a call that fai
   assert.ok(failed.includes('data-status="failed"') && failed.includes(toolFailed), failed);
 });
 
+test('finished calls of an ended answer fold into one line, and a failed, approved or lost one keeps its own', () => {
+  const call = (id: string, name: string) => ({ id, name, arguments: { id } });
+  const tools: ToolActivity[] = [
+    { call: call('a', 'search_books'), result: 'Piranesi' },
+    { call: call('b', 'place_order'), result: 'Order 1042 placed', approval: { status: 'approved' } },
+    { call: call('c', 'read_book'), result: 'A calm book' },
+    { call: call('d', 'read_stock'), result: 'Tool error: Give a title' },
+    { call: call('e', 'read_price'), result: INTERRUPTED_RESULT },
+  ];
+  const draw = (live: boolean, shown = tools, locale: Locale = 'en') => renderToStaticMarkup(
+    createElement(parts.PartsProvider, {
+      locale, children: createElement(parts.ToolActivityList, { tools: shown, live }),
+    }),
+  );
+  const namesOf = (html: string) => [...html.matchAll(/<code[^>]*>([^<]*)<\/code>/g)].map((match) => match[1]);
+
+  assert.ok(!draw(true).includes('<details>'), 'no call folds while the answer comes');
+  assert.deepEqual(namesOf(draw(true)), tools.map((activity) => activity.call.name));
+  const [, folded, own] = /<details>(.*)<\/details>(.*)/.exec(draw(false))!;
+  assert.ok(folded.includes('2 steps done'), folded);
+  assert.deepEqual(namesOf(folded), ['search_books', 'read_book']);
+  assert.deepEqual(namesOf(own), ['place_order', 'read_stock', 'read_price']);
+  assert.ok(!draw(false, tools.slice(0, 2)).includes('<details>'), 'a single finished call keeps its own line');
+  for (const [locale, { toolsDone }] of Object.entries(builtInModuleMessages)) {
+    assert.ok(draw(false, tools, locale as Locale).includes(toolsDone.replace('{count}', '2')), locale);
+  }
+});
+
 test('an approved action whose outcome is unknown says so in sight, in each language', () => {
   const call = { id: 'o1', name: 'place_order', arguments: { title: 'Piranesi' } };
   const approval = { status: 'approved' } as const;
