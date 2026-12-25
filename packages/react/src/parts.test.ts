@@ -228,6 +228,7 @@ test('a site whose own words leave the folded line out typechecks and reads the 
     locale: 'fr',
     moduleMessages: siteWords,
     children: createElement(parts.ToolActivityList, {
+      live: false,
       tools: ['a', 'b'].map((id) => ({ call: { id, name: 'search_books', arguments: {} }, result: 'Piranesi' })),
     }),
   }));
