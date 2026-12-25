@@ -14,6 +14,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { AiConnect } from '@tensorpass/aiconnect';
 import { INTERRUPTED_RESULT } from './interruptedCalls.ts';
 import { builtInModuleMessages } from './moduleMessages.ts';
+import type { ModuleMessages } from './moduleMessages.ts';
 import type { PartsProviderProps } from './parts.ts';
 import type { Locale } from './pickerMessages.ts';
 import type { ChatTurn, ToolActivity } from './useAiChat.ts';
@@ -218,6 +219,19 @@ test('finished calls of an ended answer fold into one line, and a failed, approv
   for (const [locale, { toolsDone }] of Object.entries(builtInModuleMessages)) {
     assert.ok(draw(false, tools, locale as Locale).includes(toolsDone.replace('{count}', '2')), locale);
   }
+});
+
+test('a site whose own words leave the folded line out typechecks and reads the built in words', () => {
+  const { toolsDone, ...words } = builtInModuleMessages.fr;
+  const siteWords: ModuleMessages = words;
+  const page = renderToStaticMarkup(createElement(parts.PartsProvider, {
+    locale: 'fr',
+    moduleMessages: siteWords,
+    children: createElement(parts.ToolActivityList, {
+      tools: ['a', 'b'].map((id) => ({ call: { id, name: 'search_books', arguments: {} }, result: 'Piranesi' })),
+    }),
+  }));
+  assert.ok(page.includes(toolsDone.replace('{count}', '2')), page);
 });
 
 test('an approved action whose outcome is unknown says so in sight, in each language', () => {

@@ -33,7 +33,9 @@ export interface ModuleMessages extends LauncherMessages, ApprovalMessages {
   toolRunning: string;
   toolDone: string;
   // The line that holds the finished calls of an ended answer, two or more. `{count}` stands for their number.
-  toolsDone: string;
+  // Optional, so a site that words the modules itself keeps typechecking. The provider lays the site's words over the
+  // built in ones, which fill this line.
+  toolsDone?: string;
   toolFailed: string;
   toolStopped: string;
   connect: string;
@@ -79,7 +81,10 @@ export interface ModuleMessages extends LauncherMessages, ApprovalMessages {
   credit: string;
 }
 
-const enModules: ModuleMessages = {
+// Every word of a language, as the modules read them once the site's words are laid over the built in ones.
+export type ModuleWords = Required<ModuleMessages>;
+
+const enModules: ModuleWords = {
   ...builtInLauncherMessages.en,
   ...builtInApprovalMessages.en,
   intro: 'What would you like to know?',
@@ -136,7 +141,7 @@ const enModules: ModuleMessages = {
   credit: 'AI features powered by TensorPass',
 };
 
-const frModules: ModuleMessages = {
+const frModules: ModuleWords = {
   ...builtInLauncherMessages.fr,
   ...builtInApprovalMessages.fr,
   intro: 'Que voulez-vous savoir\u00a0?',
@@ -194,7 +199,7 @@ const frModules: ModuleMessages = {
   credit: 'Fonctions IA fournies par TensorPass',
 };
 
-const heModules: ModuleMessages = {
+const heModules: ModuleWords = {
   ...builtInLauncherMessages.he,
   ...builtInApprovalMessages.he,
   intro: 'מה תרצו לדעת?',
@@ -251,7 +256,7 @@ const heModules: ModuleMessages = {
   credit: 'תכונות AI מופעלות על ידי TensorPass',
 };
 
-const arModules: ModuleMessages = {
+const arModules: ModuleWords = {
   ...builtInLauncherMessages.ar,
   ...builtInApprovalMessages.ar,
   intro: 'ماذا تريد أن تعرف؟',
@@ -308,7 +313,7 @@ const arModules: ModuleMessages = {
   credit: 'ميزات الذكاء الاصطناعي من TensorPass',
 };
 
-const zhModules: ModuleMessages = {
+const zhModules: ModuleWords = {
   ...builtInLauncherMessages.zh,
   ...builtInApprovalMessages.zh,
   intro: '你想了解什么？',
@@ -365,6 +370,6 @@ const zhModules: ModuleMessages = {
   credit: 'AI 功能由 TensorPass 提供',
 };
 
-export const builtInModuleMessages: Record<Locale, ModuleMessages> = {
+export const builtInModuleMessages: Record<Locale, ModuleWords> = {
   en: enModules, fr: frModules, he: heModules, ar: arModules, zh: zhModules,
 };
