@@ -166,11 +166,11 @@
   outline-offset: 2px;
 }
 
-.aic-tool-fold summary svg:last-child {
+.aic-tool-fold summary > svg {
   transition: transform 160ms var(--aic-m-ease);
 }
 
-.aic-tool-fold details[open] summary svg:last-child {
+.aic-tool-fold details[open] summary > svg {
   transform: rotate(180deg);
 }
 
